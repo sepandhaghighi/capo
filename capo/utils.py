@@ -84,26 +84,11 @@ def _extract_parts(chord: str) -> Tuple[str, str, Optional[str]]:
     else:
         main, bass = chord, None
 
-    if len(main) > 2 and main[1:3] in ['##', 'bb']:
-        root = main[:3]
-        suffix = main[3:]
-    elif len(main) > 1 and main[1] in ['#', 'b']:
-        root = main[:2]
-        suffix = main[2:]
-    else:
-        root = main[:1]
-        suffix = main[1:]
-
+    root = _extract_root(main)
+    suffix = main[len(root):]
     root = _normalize_note(root)
-    if bass:
-        if len(bass) > 2 and bass[1:3] in ['##', 'bb']:
-            bass_root = _normalize_note(bass[:3])
-        elif len(bass) > 1 and bass[1] in ['#', 'b']:
-            bass_root = _normalize_note(bass[:2])
-        else:
-            bass_root = _normalize_note(bass[:1])
-    else:
-        bass_root = None
+
+    bass_root = _normalize_note(_extract_root(bass)) if bass else None
 
     return root, suffix, bass_root
 

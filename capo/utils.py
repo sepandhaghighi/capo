@@ -59,6 +59,20 @@ def _transpose_note(note: str, semitones: int, flat_mode: bool = False) -> str:
     return notes_system[new_index]
 
 
+def _extract_root(note: str) -> str:
+    """
+    Extract the root note.
+    
+    :param note: input note
+    """
+    if len(note) > 2 and note[1:3] in ['##', 'bb']:
+        return note[:3]
+    elif len(note) > 1 and note[1] in ['#', 'b']:
+        return note[:2]
+    else:
+        return note[:1]
+
+
 def _extract_parts(chord: str) -> Tuple[str, str, Optional[str]]:
     """
     Split a chord into root, suffix, and optional bass note (for slash chords).

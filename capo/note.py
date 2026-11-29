@@ -8,7 +8,6 @@ from .params import CHORD_FORMAT_ERROR_MESSAGE
 from .utils import _validate_semitones, _transpose_note, _normalize_note
 
 
-
 class Note:
     """Musical note."""
 
@@ -39,12 +38,12 @@ class Note:
         self._note = _transpose_note(
             self._note, semitones, flat_mode)
         return self
-    
+
     @property
     def note(self) -> str:
         """Return the original note representation."""
         return self._note
-    
+
     @property
     def sharp_notation(self) -> str:
         """Return the sharp notation of Note."""
@@ -67,7 +66,7 @@ class Note:
     def __repr__(self) -> str:
         """Return string representation of Note."""
         return "Note('{note}')".format(note=self._note)
-    
+
     def __eq__(self, other: object) -> bool:
         """Check equality of Note."""
         if not isinstance(other, Note):

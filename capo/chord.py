@@ -12,7 +12,8 @@ from .params import CHORD_FORMAT_ERROR_MESSAGE
 class Chord:
     """Musical chord."""
 
-    def __init__(self, root: Union[str, Note], suffix: str = "", bass: Optional[Union[str, Note]] = None, validate_suffix: bool = True) -> None:
+    def __init__(self, root: Union[str, Note], suffix: str = "",
+                 bass: Optional[Union[str, Note]] = None, validate_suffix: bool = True) -> None:
         """
         Initialize a chord.
 
@@ -72,22 +73,22 @@ class Chord:
             self._bass.transpose(semitones, flat_mode)
 
         return self
-    
+
     @property
     def root(self) -> Note:
         """Return the root note of Chord."""
         return self._root
-    
+
     @property
     def suffix(self) -> str:
         """Return the chord quality suffix."""
         return self._suffix
-    
+
     @property
     def bass(self) -> Optional[Note]:
         """Return the bass note of the chord, if present."""
         return self._bass
-    
+
     @property
     def sharp_notation(self) -> str:
         """Return the sharp notation of Chord."""

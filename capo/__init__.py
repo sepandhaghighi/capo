@@ -21,4 +21,4 @@ __all__ = [
     "flat_to_sharp",
     "Note",
     "Chord",
-    ]
+]

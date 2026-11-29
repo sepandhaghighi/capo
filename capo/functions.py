@@ -14,7 +14,6 @@ from .params import KRUMHANSL_SCHMUCKLER_MAJOR_PROFILE
 from .params import KRUMHANSL_SCHMUCKLER_MINOR_PROFILE
 
 
-
 def transpose(chords: List[str], semitones: int, flat_mode: bool = False, validate_suffix: bool = True) -> List[str]:
     """
     Transpose chords by semitones.
@@ -35,7 +34,12 @@ def transpose(chords: List[str], semitones: int, flat_mode: bool = False, valida
     return result
 
 
-def capo_map(chords: List[str], target_capo: int, current_capo: int = 0, flat_mode: bool = False, validate_suffix: bool = True) -> List[str]:
+def capo_map(
+        chords: List[str],
+        target_capo: int,
+        current_capo: int = 0,
+        flat_mode: bool = False,
+        validate_suffix: bool = True) -> List[str]:
     """
     Map a list of chords from current capo to target capo position.
 
@@ -47,7 +51,7 @@ def capo_map(chords: List[str], target_capo: int, current_capo: int = 0, flat_mo
     """
     _validate_chords(chords)
     _validate_capo_position(target_capo, current_capo)
-    
+
     semitones = current_capo - target_capo
     return transpose(chords=chords, semitones=semitones, flat_mode=flat_mode, validate_suffix=validate_suffix)
 
@@ -93,7 +97,6 @@ def detect_key(chords: List[str], flat_mode: bool = False, validate_suffix: bool
     scores = key_scores(chords=chords, flat_mode=flat_mode, validate_suffix=validate_suffix)
     best_key = max(scores, key=scores.get)
     return best_key
-
 
 
 def transpose_to_key(

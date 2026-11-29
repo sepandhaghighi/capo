@@ -62,7 +62,7 @@ def _transpose_note(note: str, semitones: int, flat_mode: bool = False) -> str:
 def _extract_root(note: str) -> str:
     """
     Extract the root note.
-    
+
     :param note: input note
     """
     if len(note) > 2 and note[1:3] in ['##', 'bb']:

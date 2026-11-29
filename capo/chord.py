@@ -35,14 +35,12 @@ class Chord:
                     raise ValueError
 
         except Exception:
-            raise CapoValidationError(
-                CHORD_FORMAT_ERROR_MESSAGE.format(
-                    chord="{root}{suffix}/{bass}".format(
-                        root=root,
-                        suffix=suffix,
-                        bass=bass) if bass else "{root}{suffix}".format(
-                            root=root,
-                            suffix=suffix)))
+            chord = "{root}{suffix}".format(root=root, suffix=suffix)
+
+            if bass:
+                chord = "{chord}/{bass}".format(chord=chord, bass=bass)
+
+            raise CapoValidationError(CHORD_FORMAT_ERROR_MESSAGE.format(chord=chord))
 
         self._root = root
         self._suffix = suffix
